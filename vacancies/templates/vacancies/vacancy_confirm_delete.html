@@ -1,0 +1,36 @@
+{% extends 'vacancies/base.html' %}
+
+{% block title %}Видалення вакансії — JobDnipro{% endblock %}
+
+{% block content %}
+
+<section class="container section">
+
+    <div class="delete-container">
+
+        <h1>Видалення вакансії</h1>
+
+        <p>
+            Ви дійсно бажаєте видалити вакансію
+            <strong>{{ vacancy.title }}</strong>
+            від компанії
+            <strong>{{ vacancy.company }}</strong>?
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <button type="submit" class="delete-button">
+                Так, видалити
+            </button>
+
+            <a href="{% url 'vacancy_detail' vacancy.pk %}" class="cancel-link">
+                Скасувати
+            </a>
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'vacancies/base.html' %}
+
+{% block title %}{{ vacancy.title }} — JobDnipro{% endblock %}
+
+{% block content %}
+
+<section class="container section">
+
+    <a href="{% url 'vacancy_list' %}" class="back-link">
+        ← Назад до вакансій
+    </a>
+
+    <div class="detail-card">
+
+        <span class="category">
+            {{ vacancy.get_category_display }}
+        </span>
+
+        <h1>{{ vacancy.title }}</h1>
+
+        <h2 class="detail-company">{{ vacancy.company }}</h2>
+
+        <div class="detail-info">
+            <span>📍 {{ vacancy.city }}</span>
+            <span>💰 {{ vacancy.salary }}</span>
+        </div>
+
+        <hr>
+
+        <h3>Опис вакансії</h3>
+        <p>{{ vacancy.description|linebreaksbr }}</p>
+
+        <h3>Вимоги до кандидата</h3>
+        <p>{{ vacancy.requirements|linebreaksbr }}</p>
+
+        <h3>Контактна інформація</h3>
+        <p>
+            Email:
+            <a href="mailto:{{ vacancy.contact_email }}">
+                {{ vacancy.contact_email }}
+            </a>
+        </p>
+
+        <p class="date-info">
+            Дата публікації: {{ vacancy.created_at|date:"d.m.Y" }}
+        </p>
+
+        <div class="detail-actions">
+
+            <a href="{% url 'vacancy_update' vacancy.pk %}" class="button">
+                Редагувати
+            </a>
+
+            <a href="{% url 'vacancy_delete' vacancy.pk %}" class="delete-button">
+                Видалити
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

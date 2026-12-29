@@ -1,0 +1,37 @@
+{% extends 'vacancies/base.html' %}
+
+{% block title %}{{ page_title }} — JobDnipro{% endblock %}
+
+{% block content %}
+
+<section class="container section">
+
+    <div class="form-container">
+
+        <h1>{{ page_title }}</h1>
+
+        <p class="form-description">
+            Заповніть інформацію про вакансію.
+        </p>
+
+        <form method="POST" class="vacancy-form">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="button">
+                Зберегти вакансію
+            </button>
+
+            <a href="{% url 'vacancy_list' %}" class="cancel-link">
+                Скасувати
+            </a>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,542 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    color: #202b3c;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.header {
+    background: #ffffff;
+    border-bottom: 1px solid #e8edf4;
+    padding: 20px 0;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #17243b;
+}
+
+.logo span {
+    color: #3478f6;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navigation a {
+    font-size: 15px;
+    font-weight: 600;
+    color: #536176;
+}
+
+.navigation a:hover {
+    color: #3478f6;
+}
+
+.navigation .nav-button {
+    background: #3478f6;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 8px;
+}
+
+/* BUTTONS */
+
+.button {
+    display: inline-block;
+    border: none;
+    background: #3478f6;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.button:hover {
+    background: #2464d8;
+}
+
+.delete-button {
+    display: inline-block;
+    background: #e74c3c;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.delete-button:hover {
+    background: #c0392b;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #172b50, #3478f6);
+    color: white;
+    padding: 100px 0;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero-label,
+.section-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #a9c7ff;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #dce8ff;
+    margin-bottom: 30px;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 750px;
+}
+
+.search-form input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 12px;
+    font-size: 15px;
+}
+
+.hero-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: white;
+    font-weight: 600;
+}
+
+/* SECTIONS */
+
+.section {
+    padding-top: 65px;
+    padding-bottom: 65px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 29px;
+    color: #17243b;
+}
+
+.text-link {
+    color: #3478f6;
+    font-weight: 600;
+}
+
+.stats {
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    display: inline-flex;
+    flex-direction: column;
+    background: white;
+    padding: 18px 28px;
+    border-radius: 10px;
+    border: 1px solid #e8edf4;
+}
+
+.stat-card strong {
+    font-size: 27px;
+    color: #3478f6;
+}
+
+.stat-card span {
+    color: #748198;
+    font-size: 14px;
+}
+
+/* VACANCY CARDS */
+
+.vacancy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.vacancy-card {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.2s;
+}
+
+.vacancy-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(20, 40, 80, 0.08);
+}
+
+.category {
+    display: inline-block;
+    background: #eaf1ff;
+    color: #3478f6;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.vacancy-card h3 {
+    font-size: 20px;
+    margin: 17px 0 8px;
+    color: #17243b;
+}
+
+.vacancy-card h3 a:hover {
+    color: #3478f6;
+}
+
+.company {
+    color: #69778d;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.vacancy-info {
+    color: #7d899b;
+    margin-bottom: 12px;
+}
+
+.salary {
+    font-size: 17px;
+    font-weight: 700;
+    color: #239b68;
+    margin-bottom: 18px;
+}
+
+.card-link {
+    color: #3478f6;
+    font-weight: 700;
+}
+
+/* PAGE BANNER */
+
+.page-banner {
+    background: #eaf1ff;
+    padding: 55px 0;
+}
+
+.page-banner h1 {
+    font-size: 36px;
+    color: #17243b;
+}
+
+.page-banner p {
+    color: #69778d;
+    margin-top: 8px;
+}
+
+/* FILTERS */
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: white;
+    padding: 20px;
+    border: 1px solid #e8edf4;
+    border-radius: 12px;
+    margin-bottom: 40px;
+}
+
+.filter-form input,
+.filter-form select {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.reset-link {
+    align-self: center;
+    color: #69778d;
+    padding: 10px;
+}
+
+.result-count {
+    color: #7d899b;
+}
+
+/* DETAIL PAGE */
+
+.back-link {
+    display: inline-block;
+    color: #3478f6;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.detail-card {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    padding: 40px;
+    max-width: 900px;
+}
+
+.detail-card h1 {
+    font-size: 34px;
+    margin: 15px 0 5px;
+}
+
+.detail-company {
+    color: #69778d;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.detail-info {
+    display: flex;
+    gap: 25px;
+    color: #69778d;
+    margin-bottom: 25px;
+}
+
+.detail-card hr {
+    border: none;
+    border-top: 1px solid #e8edf4;
+    margin: 25px 0;
+}
+
+.detail-card h3 {
+    margin: 25px 0 10px;
+    font-size: 20px;
+}
+
+.detail-card p {
+    color: #536176;
+}
+
+.detail-card p a {
+    color: #3478f6;
+}
+
+.date-info {
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+/* FORMS */
+
+.form-container,
+.delete-container {
+    max-width: 750px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+}
+
+.form-container h1,
+.delete-container h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.form-description {
+    color: #7d899b;
+    margin-bottom: 25px;
+}
+
+.vacancy-form p {
+    margin-bottom: 20px;
+}
+
+.vacancy-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.vacancy-form input,
+.vacancy-form select,
+.vacancy-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.vacancy-form textarea {
+    resize: vertical;
+}
+
+.vacancy-form input:focus,
+.vacancy-form select:focus,
+.vacancy-form textarea:focus {
+    outline: none;
+    border-color: #3478f6;
+}
+
+.cancel-link {
+    display: inline-block;
+    margin-left: 15px;
+    color: #69778d;
+}
+
+.delete-container p {
+    margin: 20px 0;
+    color: #536176;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.empty-state h3 {
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #7d899b;
+    margin-bottom: 20px;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #17243b;
+    color: #aebbd0;
+    text-align: center;
+    padding: 25px 0;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .vacancy-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .vacancy-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .detail-card,
+    .form-container,
+    .delete-container {
+        padding: 22px;
+    }
+
+    .detail-info {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

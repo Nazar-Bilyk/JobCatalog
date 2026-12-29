@@ -1,0 +1,111 @@
+{% extends 'vacancies/base.html' %}
+
+{% block title %}Вакансії — JobDnipro{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <h1>Каталог вакансій</h1>
+        <p>Знайдіть роботу у Дніпрі та області</p>
+    </div>
+</section>
+
+<section class="container section">
+
+    <form method="GET" class="filter-form">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Посада або компанія..."
+            value="{{ query }}"
+        >
+
+        <select name="category">
+            <option value="">Усі категорії</option>
+
+            {% for value, label in categories %}
+            <option
+                value="{{ value }}"
+                {% if selected_category == value %}selected{% endif %}
+            >
+                {{ label }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <select name="city">
+            <option value="">Усі міста</option>
+
+            {% for city in cities %}
+            <option
+                value="{{ city }}"
+                {% if selected_city == city %}selected{% endif %}
+            >
+                {{ city }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="button">
+            Застосувати
+        </button>
+
+        <a href="{% url 'vacancy_list' %}" class="reset-link">
+            Скинути
+        </a>
+
+    </form>
+
+    <div class="section-heading">
+        <h2>Доступні вакансії</h2>
+        <span class="result-count">Знайдено: {{ vacancies|length }}</span>
+    </div>
+
+    <div class="vacancy-grid">
+
+        {% for vacancy in vacancies %}
+        <article class="vacancy-card">
+
+            <span class="category">
+                {{ vacancy.get_category_display }}
+            </span>
+
+            <h3>
+                <a href="{% url 'vacancy_detail' vacancy.pk %}">
+                    {{ vacancy.title }}
+                </a>
+            </h3>
+
+            <p class="company">{{ vacancy.company }}</p>
+
+            <p class="vacancy-info">
+                📍 {{ vacancy.city }}
+            </p>
+
+            <p class="salary">{{ vacancy.salary }}</p>
+
+            <a href="{% url 'vacancy_detail' vacancy.pk %}" class="card-link">
+                Детальніше →
+            </a>
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty-state">
+            <h3>Вакансій не знайдено</h3>
+            <p>Спробуйте змінити параметри пошуку.</p>
+            <a href="{% url 'vacancy_list' %}" class="button">
+                Скинути фільтри
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
